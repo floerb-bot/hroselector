@@ -1,0 +1,53 @@
+const APModHROSelector = {
+    enabled: false
+};
+
+APModHROSelector.load = () => {
+    // Warte bis das DOM geladen ist
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', APModHROSelector.inject);
+    } else {
+        APModHROSelector.inject();
+    }
+};
+
+APModHROSelector.inject = () => {
+    // Finde die Tabelle mit den HRO-Einträgen 
+    const container = document.querySelector('table.x-grid-item-container');
+    if (!container) return;
+    
+    // Button Container
+    const buttonContainer = document.createElement('div');
+    buttonContainer.style.margin = '10px';
+    buttonContainer.style.display = 'flex';
+    buttonContainer.style.gap = '5px';
+
+    // Alle NO Button
+    const noButton = document.createElement('button'); 
+    noButton.textContent = 'All NO';
+    noButton.onclick = () => APModHROSelector.setAll('NO');
+    buttonContainer.appendChild(noButton);
+
+    // Alle YES Button
+    const yesButton = document.createElement('button');
+    yesButton.textContent = 'All YES'; 
+    yesButton.onclick = () => APModHROSelector.setAll('YES');
+    buttonContainer.appendChild(yesButton);
+
+    // Buttons zur Seite hinzufügen
+    container.parentNode.insertBefore(buttonContainer, container);
+};
+
+APModHROSelector.setAll = (value) => {
+    // Selektiere alle Dropdown-Felder
+    const selects = document.querySelectorAll('select[name^="HRO"]');
+    
+    selects.forEach(select => {
+        select.value = value;
+        // Change Event triggern
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+};
+
+// Modul aktivieren
+APModHROSelector.load();
